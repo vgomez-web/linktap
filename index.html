@@ -808,6 +808,36 @@ main{background:linear-gradient(163deg,#eef5ff 0%,#f8faff 28%,#eaf2ff 62%,#f9fbf
   .lt-final .closing-inner{flex-direction:column;align-items:flex-start;gap:16px}
   .lt-final-actions{justify-items:start}
 }
+</style><style>
+.lt-how-steps{counter-reset:creation-step;gap:20px}
+.lt-how-steps li{position:relative;border:0;padding:0 0 0 42px;counter-increment:creation-step}
+.lt-how-steps li::before{content:counter(creation-step);position:absolute;left:0;top:0;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#1755a7;color:white;font-size:14px;font-weight:700;z-index:1}
+.project-cases{grid-template-columns:repeat(2,minmax(0,1fr))}
+.case-tile{grid-area:1 / 1;visibility:hidden;pointer-events:none}
+.case-tile[hidden]{display:grid;visibility:hidden}
+.case-tile:not([hidden]){visibility:visible;pointer-events:auto}
+.case-tile:nth-child(2){grid-area:1 / 2}
+.case-tile[hidden]{grid-area:1 / 1}
+@media(max-width:700px){
+.project-cases{grid-template-columns:minmax(0,1fr)}
+.case-tile,.case-tile:nth-child(2){grid-area:1 / 1}
+.case-tile{display:grid;grid-template-columns:54px minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:8px 12px;padding:16px;align-items:start}
+.case-scene{grid-column:1;grid-row:1;min-height:54px;height:54px;padding:7px;align-self:start}
+.case-brand img{height:36px}
+.case-brand b{font-size:27px}
+.case-copy{display:contents}
+.case-copy small{grid-column:2;grid-row:1;align-self:start;font-size:12px}
+.case-copy h3{grid-column:2;grid-row:1;align-self:start;margin:20px 0 0;font-size:18px;line-height:1.2}
+#proyectos .case-copy p{grid-column:1 / -1;grid-row:2;margin:5px 0;font-size:14px;line-height:1.45}
+.case-copy a{grid-column:1 / -1;grid-row:3;min-height:36px;align-self:end}
+}
+@media(max-width:600px){
+.lt-how-steps{gap:0}
+.lt-how-steps li{padding:0 0 24px 44px}
+.lt-how-steps li:last-child{padding-bottom:0}
+.lt-how-steps li:not(:last-child)::after{content:"";position:absolute;left:14px;top:30px;bottom:0;width:2px;background:#c9d8ec}
+.lt-how-steps strong{font-size:16px}
+}
 </style></head><body>
 <header class="header"><div class="wrap header-inner"><a href="/" class="logo" aria-label="LinkTap inicio"><img src="/assets/linktap-logo.png" alt="LinkTap" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="fallback">Link<span>Tap</span></span></a><nav class="nav" id="nav" aria-label="Navegación principal"><a href="#soluciones">Cómo funciona</a><a href="#proyectos">Ver ejemplos</a><a href="#planes">Planes</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a><a href="https://www.instagram.com/linktap.cl/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></nav><div class="nav-cta"><a class="btn btn-dark" href="#planes">Ver planes ↗</a></div><button class="menu-toggle" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">☰</button></div></header>
 <main><section class="hero" id="inicio" aria-labelledby="linktap-hero-title"><div class="wrap hero-grid"><div class="hero-copy"><div class="eyebrow">Perfiles digitales LinkTap</div><h1 id="linktap-hero-title">Tu perfil digital<br><span>para presentarte y conectar</span></h1><p>Presenta tus servicios en <span class="hero-offer">linktap.cl/tunegocio</span>, con una página preparada para aparecer en Google y un botón para que tus clientes te escriban, coticen o agenden.</p><div class="hero-actions"><a class="btn btn-primary" href="#soluciones">Ver cómo funciona ↓</a></div></div><div class="hero-art" aria-label="Tarjeta original LinkTap y vista de perfil digital">
