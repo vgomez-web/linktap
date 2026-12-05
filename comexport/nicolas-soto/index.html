@@ -179,10 +179,13 @@ h1{font-size:clamp(23px,5.7vw,29px);line-height:1.1;letter-spacing:-.75px}
   .intro .portrait{flex-basis:100px;width:100px;height:124px}
 }
 
-/* Solo logos Comexport: versión blanca vertical, sin alterar la maqueta */
-.hero-top .brand[src$="comexport_logo_blanco_vertical.svg"]{width:170px;filter:drop-shadow(0 1px 5px rgba(0,0,0,.28))}
-footer img[src$="comexport_logo_blanco_vertical.svg"]{display:block;width:240px;max-width:85%;height:auto;object-fit:contain;object-position:left center;filter:none}
-@media(max-width:599px){.hero-top .brand[src$="comexport_logo_blanco_vertical.svg"]{width:170px;max-width:100%}}
+/* Corrección de logos únicamente: versión blanca nítida y sin recorte superior */
+.hero-top .brand[src$="comexport_logo_blanco_vertical.svg"]{width:150px;max-width:100%;height:auto;filter:brightness(0) invert(1) drop-shadow(0 1px 3px rgba(0,0,0,.25))}
+footer img[src$="comexport_logo_blanco_vertical.svg"]{display:block;width:240px;max-width:85%;height:auto;object-fit:contain;object-position:left center;filter:brightness(0) invert(1)}
+@media(max-width:599px){
+  .hero .hero-top{top:17px}
+  .hero-top .brand[src$="comexport_logo_blanco_vertical.svg"]{width:150px;max-width:100%}
+}
 </style>
 <link rel="canonical" href="https://linktap.cl/comexport/nicolas-soto/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://linktap.cl/comexport/nicolas-soto/","inLanguage":"es-CL","mainEntity":{"@type":"Person","name":"Nicolás Soto Jara","url":"https://linktap.cl/comexport/nicolas-soto/","description":"Conecta con Nicolás Soto Jara, Gerente General de Comexport Forwarder & Logistics."}}</script>
