@@ -1,0 +1,22 @@
+# LinkTap Chile
+
+> Perfiles web personalizados para profesionales y empresas. Se comparten por enlace, QR o tarjeta NFC opcional.
+
+## Servicios y solicitudes
+
+- [Perfiles y condiciones](https://linktap.cl/perfil-digital/): Esencial $[[price:profiles.essential:clp]], Pro $[[price:profiles.pro:clp]], Empresa $[[price:profiles.company:clp]], Empresa + Business $[[price:profiles.company_business:clp]] en CLP. Incluyen 12 meses de alojamiento. Renovación referencial sin Business $[[price:profiles.hosting_renewal:clp]] al año. Renovación Business $[[price:profiles.business_renewal:clp]] al año.
+- [Empresa sin Business por WhatsApp](https://wa.me/56963074376?text=Quiero%20cotizar%20Empresa%20sin%20Business)
+- [Tarjetas NFC](https://linktap.cl/tarjetas-nfc/): diseño personalizado desde 3 tarjetas estándar.
+- [Reseñas de Google](https://linktap.cl/resenas-google/): diseño personalizado desde 4 tarjetas.
+- [Solicitar tarjetas](https://linktap.cl/solicitud/)
+- [Contacto](https://wa.me/56963074376)
+
+## Ejemplos públicos
+
+- [Clínica Dental Monteverde](https://linktap.cl/monteverde/)
+- [Comexport Forwarder & Logistics](https://linktap.cl/comexport/)
+- [Patagonia Explorer](https://linktap.cl/patagoniaexplorer/)
+- [Vicente Gómez](https://linktap.cl/vicente/)
+- [Isidora Montiel](https://linktap.cl/isidora-montiel/)
+- [Leslie Langenbach](https://linktap.cl/prueba-leslie/perfil/)
+- [Nicolás Soto Jara](https://linktap.cl/comexport/nicolas-soto/)

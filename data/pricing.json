@@ -1,0 +1,20 @@
+{
+  "currency": "CLP",
+  "profiles": {
+    "essential": 29990,
+    "pro": 44990,
+    "company": 59990,
+    "company_business": 84990,
+    "business": 54990,
+    "hosting_renewal": 24990,
+    "business_renewal": 69990
+  },
+  "nfc": {
+    "single": 19990,
+    "pack3": 54990,
+    "pack5": 84990,
+    "pack10": 149990,
+    "reviews2": 18991,
+    "reviews4": 17991
+  }
+}
