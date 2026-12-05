@@ -1,6 +1,6 @@
 # LinkTap Chile
 
-> Perfiles web personalizados para profesionales y empresas. Se comparten por enlace, QR o tarjeta NFC opcional.
+> LinkTap vende diseño de perfiles digitales (páginas web de presentación o landing pages) y tarjetas NFC para profesionales, emprendedores y empresas en Chile.
 
 ## Servicios y solicitudes
 
@@ -20,3 +20,19 @@
 - [Isidora Montiel](https://linktap.cl/isidora-montiel/)
 - [Leslie Langenbach](https://linktap.cl/prueba-leslie/perfil/)
 - [Nicolás Soto Jara](https://linktap.cl/comexport/nicolas-soto/)
+
+## Qué vende LinkTap
+
+- Perfiles digitales personalizados con información del profesional o empresa, servicios y enlaces de contacto. Las funciones dependen del plan contratado.
+- Tarjetas NFC físicas para abrir un enlace al acercarlas a un celular compatible. Pueden dirigir a un perfil digital, WhatsApp, Instagram, un menú, un catálogo o la página de reseñas de Google.
+- LinkTap Business para consultar estadísticas de los perfiles vinculados a una empresa. Se ofrece por separado o en el paquete Empresa + Business.
+
+## Cómo contratar y condiciones
+
+La tarjeta NFC es opcional y se compra por separado del perfil digital. El perfil también puede compartirse por enlace o QR. Enviar una solicitud no realiza un cobro.
+
+Los perfiles se entregan en una semana hábil desde la recepción del anticipo y toda la información necesaria. Incluyen dos rondas de cambios y 12 meses de alojamiento. Consulta las renovaciones en la página de planes.
+
+Una página preparada para buscadores no garantiza indexación, una posición en Google ni recomendaciones de asistentes de IA.
+
+- [Sobre LinkTap y contacto](https://linktap.cl/sobre-linktap/): fundador y responsable Vicente Gómez Sitja, gomezsitja@gmail.com.
