@@ -24,9 +24,10 @@ async function scenario(label,fn){
  await ctx.route('**/*',async route=>{
    const req=route.request(),url=req.url();
    if(url.startsWith('http://127.0.0.1:8765/'))return route.continue();
+   if(req.method()==='OPTIONS'&&/\/api\//.test(url))return route.fulfill({status:204,headers:{'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'content-type'}});
    if(req.method()==='POST'&&/\/api\/(solicitudes|nfc-orders|nfc-diseno)$/.test(url)){
      requests.push(req.postDataJSON());
-     return route.fulfill({status:fail?500:200,contentType:'application/json',body:JSON.stringify(fail?{ok:false,error:'Error simulado'}:{ok:true,id:'LT-TEST-NFC',codigo:'LT-TEST-PERFIL',notification:'sent'})});
+     return route.fulfill({status:fail?500:200,headers:{'Access-Control-Allow-Origin':'*'},contentType:'application/json',body:JSON.stringify(fail?{ok:false,error:'Error simulado'}:{ok:true,id:'LT-TEST-NFC',codigo:'LT-TEST-PERFIL',notification:'sent'})});
    }
    return route.abort();
  });
