@@ -175,6 +175,11 @@ h1{font-size:clamp(23px,5.7vw,29px);line-height:1.1;letter-spacing:-.75px}
 @media(max-width:360px){
   .intro .portrait{flex-basis:100px;width:100px;height:124px}
 }
+
+/* Solo logos Comexport: versión blanca vertical, sin alterar la maqueta */
+.hero-top .brand[src$="comexport_logo_blanco_vertical.svg"]{width:170px;filter:drop-shadow(0 1px 5px rgba(0,0,0,.28))}
+footer img[src$="comexport_logo_blanco_vertical.svg"]{display:block;width:240px;max-width:85%;height:auto;object-fit:contain;object-position:left center;filter:none}
+@media(max-width:599px){.hero-top .brand[src$="comexport_logo_blanco_vertical.svg"]{width:170px;max-width:100%}}
 </style>
 </head>
 <body>
@@ -182,7 +187,7 @@ h1{font-size:clamp(23px,5.7vw,29px);line-height:1.1;letter-spacing:-.75px}
 <header class="hero" aria-label="Comexport Forwarder & Logistics">
 <img class="hero-image" src="../comexport_puerto_zoom_out.webp" alt="Barco portacontenedores y camión de carga en un puerto logístico" fetchpriority="high">
 <div class="hero-top">
-<a href="https://comexportchile.cl/" target="_blank" rel="noopener noreferrer" aria-label="Sitio de Comexport"><img class="brand" src="../comexport_logo_3.webp" alt="Comexport Forwarder & Logistics"></a>
+<a href="https://comexportchile.cl/" target="_blank" rel="noopener noreferrer" aria-label="Sitio de Comexport"><img class="brand" src="../comexport_logo_blanco_vertical.svg" alt="Comexport Forwarder & Logistics"></a>
 <button class="share" type="button" onclick="shareProfile()" aria-label="Compartir perfil"><svg class="icon" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="18" cy="19" r="2"/><path d="m8 11 8-5m-8 7 8 5"/></svg></button>
 </div>
 <div class="hero-caption"><span>COMEXPORT · LOGÍSTICA INTERNACIONAL</span><strong>Conectamos tu negocio con nuevas oportunidades.</strong></div>
@@ -222,7 +227,7 @@ h1{font-size:clamp(23px,5.7vw,29px);line-height:1.1;letter-spacing:-.75px}
 <div class="contact"><span class="contact-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div class="contact-text"><small>OFICINA</small><strong>Puerto Varas</strong></div></div>
 </div></section>
 <section class="qr"><img id="qr" alt="Código QR para abrir el perfil de María Mansilla" width="91" height="91"><div><h3>Comparte mi perfil</h3><p>Escanea el código para abrir esta tarjeta y guardar mis datos.</p></div></section>
-<footer><img src="../comexport_logo_3.webp" alt="Comexport"><h3>Somos tu socio tecnológico en logística.</h3><small>© 2026 Comexport SpA · Perfil digital por LinkTap</small></footer>
+<footer><img src="../comexport_logo_blanco_vertical.svg" alt="Comexport"><h3>Somos tu socio tecnológico en logística.</h3><small>© 2026 Comexport SpA · Perfil digital por LinkTap</small></footer>
 </main><div id="notice" class="notice" role="status" aria-live="polite"></div>
 <script>
 const productionUrl="https://linktap.cl/comexport/maria-mansilla/";
