@@ -29,6 +29,18 @@ $('logo').addEventListener('change',e=>{let file=e.target.files[0];if(!file)retu
 document.querySelectorAll('.orientation-option').forEach(b=>b.addEventListener('click',()=>{orientation=b.dataset.orientation;document.querySelectorAll('.orientation-option').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});$('card').classList.toggle('vertical',orientation==='vertical');document.querySelector('.preview-top').textContent='VISTA PREVIA REFERENCIAL · '+orientation.toUpperCase();}));
 // Render the same preview for both downloading and email attachment.
 async function buildPreviewBlob(){const vertical=orientation==='vertical',W=vertical?640:1016,H=vertical?1016:640,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#111';x.textAlign='center';const centerY=H*.48;if(logoData){const img=new Image();img.src=logoData;await new Promise(r=>{img.onload=r;img.onerror=r});if(img.naturalWidth){const scale=Math.min(W*.58/img.width,H*.25/img.height)*(logoScale/100);x.drawImage(img,(W-img.width*scale)/2,centerY-img.height*scale/2-85,img.width*scale,img.height*scale)}}x.fillStyle='#111';x.font='bold '+(vertical?44:55)+'px Arial';x.fillText(($('brandName').value.trim()||'Tu marca').slice(0,30),W/2,centerY+(logoData?110:0),W*.82);x.font=(vertical?23:27)+'px Arial';x.fillText(($('tagline').value.trim()||'Conecta con un toque').slice(0,50),W/2,centerY+(logoData?175:75),W*.8);x.textAlign='left';x.font='bold 29px Arial';x.fillStyle='#111';x.fillText('Link',40,H-38);x.fillStyle='#1677ff';x.fillText('Tap',100,H-38);x.textAlign='right';x.fillStyle='#666';x.font='bold 42px Arial';x.fillText('◉',W-40,65);return await new Promise((resolve,reject)=>c.toBlob(blob=>blob?resolve(blob):reject(new Error('No se pudo generar la imagen')),'image/png'))}
+const tripParams=new URLSearchParams(location.search);
+const newCheckoutTrip=tripParams.get('from')==='solicitud'&&tripParams.get('retorno')==='diseno';
+const tripReviews=tripParams.get('producto')==='resenas-google';
+const designDraftKey='linktap-design-roundtrip-v2';
+if(newCheckoutTrip){
+ const params=new URLSearchParams({diseno:'volver'});
+ if(tripReviews){
+  params.set('producto','resenas-google');
+  const qty=Number(tripParams.get('cantidad'));if(Number.isInteger(qty)&&qty>=1&&qty<=99)params.set('cantidad',String(qty));
+ }
+ for(const id of ['returnOrderTop','returnOrderBottom'])$(id).href='/solicitud/?'+params.toString();
+}
 const DESIGN_API='https://linktap-formularios-api.v-gomezsitja.workers.dev/api/nfc-diseno';
 $('request').addEventListener('click',async()=>{
  const name=$('customerName').value.trim(),email=$('customerEmail').value.trim(),brand=$('brandName').value.trim(),url=$('url').value.trim();
@@ -52,10 +64,18 @@ $('request').addEventListener('click',async()=>{
   const result=await response.json().catch(()=>({}));
   if(!response.ok||result.ok!==true)throw new Error(result.error||'El servidor no confirmó el envío');
   try{
-   sessionStorage.setItem('linktap-graphic-want','1');
-   sessionStorage.setItem('linktap-graphic-sent','1');
-   sessionStorage.setItem('linktap-design-submit-started','1');
-   sessionStorage.setItem('linktap-order-return-step','1');
+   if(newCheckoutTrip){
+    const draft=JSON.parse(sessionStorage.getItem(designDraftKey)||'null');
+    if(draft&&draft.reviewsMode===tripReviews&&Number.isFinite(draft.time)&&Date.now()-draft.time<=8*60*60*1000){
+     draft.designSent=true;
+     sessionStorage.setItem(designDraftKey,JSON.stringify(draft));
+    }
+   }else if(tripParams.get('from')==='solicitud'){
+    sessionStorage.setItem('linktap-graphic-want','1');
+    sessionStorage.setItem('linktap-graphic-sent','1');
+    sessionStorage.setItem('linktap-design-submit-started','1');
+    sessionStorage.setItem('linktap-order-return-step','1');
+   }
   }catch{}
   $('notice').innerHTML='✓ Preferencias recibidas por LinkTap. Código: <strong>'+String(result.codigo||'').replace(/[^A-Z0-9-]/g,'')+'</strong>. Ahora puedes volver a tu solicitud.';
   btn.textContent='Preferencias enviadas ✓';
