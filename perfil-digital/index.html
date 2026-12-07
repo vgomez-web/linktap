@@ -657,6 +657,17 @@ main{padding-top:20px}
 .lt-form-start p{font-size:14px!important;line-height:1.6!important}
 .help{padding:18px 0!important}.help a{color:#1677ff;font-size:14px;font-weight:650}
 @media(max-width:700px){.lt-hero-showcase{gap:20px!important;padding-top:24px!important}.lt-hero-copy h1{font-size:39px!important}.lt-hero-copy .lead{font-size:14px!important;line-height:1.6!important}.lt-phone-stage{max-width:280px!important;margin-inline:auto!important}.lt-form-start{margin-top:10px!important}}
+</style><style>
+#plans{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#plans a.choice{text-decoration:none;color:inherit}
+#plans .choice{min-height:220px;text-align:left}
+#plans button.choice::after{content:"Elegir este plan";font-size:13px;font-weight:700;color:#175bb8}
+#plans button.choice.active::after{content:"Plan seleccionado ✓"}
+.optional-content>summary,.business-details>summary{cursor:pointer;font-weight:700;padding:12px 0}
+.optional-content[open]>summary{margin-bottom:15px}
+.business-details{margin-top:18px}
+#form .section>h2{font-size:24px}
+@media(max-width:570px){#plans{grid-template-columns:1fr}#plans .choice{min-height:0}#plans .choice.featured{order:initial}}
 </style></head>
 <body>
 
@@ -699,24 +710,25 @@ main{padding-top:20px}
 <section class="form-intro lt-form-start" id="planes" aria-labelledby="lt-form-start-title">
   <div class="section-kicker">CREACIÓN DE PERFIL</div>
   <h2 id="lt-form-start-title">Crea tu perfil digital</h2>
-  <p>Elige tu plan y envía tus datos. Te contactaremos para preparar el diseño.</p>
+  <p>Elige un plan, deja tus datos de contacto y revisa tu solicitud. El contenido de tu perfil lo podemos completar contigo después.</p>
 </section>
 
-  <div class="form-layout"><div class="form-main"><form id="form" novalidate>
+  <div class="form-layout"><div class="form-main"><form id="form" novalidate aria-label="Solicitud de perfil digital" aria-describedby="request-help"><p id="request-help" class="notice">Para empezar solo necesitamos tu nombre, correo y autorización. Si solicitas para una empresa, también su nombre. Los datos que quieras publicar son opcionales. Al enviar recibirás un código de seguimiento.</p>
 
     <section class="section">
-      <h2>01. Selecciona tu plan</h2>
+      <h2>1. Elige tu plan</h2>
       <p class="hint">Elige el perfil que necesitas.</p>
-      <p>¿Solo necesitas el perfil de tu empresa? <a href="https://wa.me/56963074376?text=Quiero%20cotizar%20Empresa%20sin%20Business" style="color:#1456b8;text-decoration:underline">Solicita Empresa sin Business por $59.990</a>. Incluye 12 meses de alojamiento.</p><div class="choices plan-choices" id="plans">
-        <button type="button" class="choice" data-value="necesario" aria-label="Plan Esencial, 29.990 pesos">
+      <div class="choices plan-choices" id="plans" role="group" aria-label="Selecciona un plan para tu solicitud">
+        <button type="button" class="choice" data-value="necesario" aria-label="Plan Esencial, 29.990 pesos" aria-pressed="false">
           <span class="plan-name">Esencial</span><span class="plan-tagline">Lo esencial para conectar.</span>
           <small>Datos de contacto, redes y presentación básica.</small><span class="plan-price">$29.990 <em>pago único</em></span>
         </button>
-        <button type="button" class="choice active featured" data-value="pro" aria-label="Plan Pro recomendado, 44.990 pesos">
+        <button type="button" class="choice active featured" data-value="pro" aria-label="Plan Pro recomendado, 44.990 pesos" aria-pressed="true">
           <span class="recommend">MÁS ELEGIDO</span><span class="plan-name">Pro</span><span class="plan-tagline">Tu presentación profesional.</span>
           <small>Más contenido, servicios, enlaces y opciones visuales.</small><span class="plan-price">$44.990 <em>pago único</em></span>
         </button>
-        <button type="button" class="choice" data-value="empresa" aria-label="Plan Empresa + Business, 84.990 pesos">
+        <a class="choice" href="https://wa.me/56963074376?text=Quiero%20solicitar%20el%20perfil%20Empresa%20sin%20Business%20por%20%2459.990" aria-label="Solicitar plan Empresa por WhatsApp, 59.990 pesos"><span class="plan-name">Empresa</span><span class="plan-tagline">Para presentar tu negocio y equipo.</span><small>Perfil corporativo, servicios y contactos de tu empresa.</small><span class="plan-price">$59.990 <em>pago único</em></span><span>Solicitar por WhatsApp ↗</span></a>
+<button type="button" class="choice" data-value="empresa" aria-label="Plan Empresa + Business, 84.990 pesos" aria-pressed="false">
           <span class="plan-name">Empresa + Business</span><span class="plan-tagline">Tu negocio en un solo lugar.</span>
           <small>Perfil corporativo e incorporación de LinkTap Business por 12 meses.</small><span class="plan-price">$84.990 <em>pago único</em></span>
         </button>
@@ -724,61 +736,46 @@ main{padding-top:20px}
       <p class="plan-footnote">12 meses de hosting incluidos · Sin cobro al enviar la solicitud.</p>
       <p class="plan-footnote">Entrega en una semana hábil desde la recepción del anticipo y de toda la información necesaria para crear tu perfil · Dos rondas de cambios incluidas.</p>
       <p class="lt-nfc-simple">Comparte por enlace o QR. La tarjeta NFC es opcional y se compra por separado.</p><details class="plan-details"><summary>Ver diferencias entre los planes <span>+</span></summary>
-      <div class="compare-wrap"><table class="compare"><thead><tr><th>Incluye</th><th>Esencial</th><th>Pro</th><th>Empresa + Business</th></tr></thead><tbody>
-      <tr><td>Foto principal o logo</td><td>✓</td><td>✓</td><td>✓</td></tr>
-      <tr><td>Contacto y redes</td><td>✓</td><td>✓</td><td>✓</td></tr>
-      <tr><td>Presentación personal o empresarial</td><td>✓</td><td>✓</td><td>✓</td></tr>
-      <tr><td>Servicios y enlaces adicionales</td><td>—</td><td>✓</td><td>✓</td></tr>
-      <tr><td>Galería y video</td><td>—</td><td>✓</td><td>✓</td></tr>
-      <tr><td>Equipo y sucursales</td><td>—</td><td>—</td><td>✓</td></tr><tr><td>LinkTap Business (12 meses)</td><td>—</td><td>—</td><td>✓</td></tr>
+      <div class="compare-wrap"><table class="compare"><thead><tr><th>Incluye</th><th>Esencial</th><th>Pro</th><th>Empresa</th><th>Empresa + Business</th></tr></thead><tbody>
+      <tr><td>Foto principal o logo</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+      <tr><td>Contacto y redes</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+      <tr><td>Presentación personal o empresarial</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+      <tr><td>Servicios y enlaces adicionales</td><td>—</td><td>✓</td><td>✓</td><td>✓</td></tr>
+      <tr><td>Galería y video</td><td>—</td><td>✓</td><td>✓</td><td>✓</td></tr>
+      <tr><td>Equipo y sucursales</td><td>—</td><td>—</td><td>✓</td><td>✓</td></tr><tr><td>LinkTap Business (12 meses)</td><td>—</td><td>—</td><td>—</td><td>✓</td></tr>
       </tbody></table></div></details>
 
-<div id="business" style="margin-top:22px;padding:20px;border:1px solid #b8d4ff;border-radius:19px;background:linear-gradient(130deg,#eff6ff,#fff)" aria-labelledby="lt-business-brief"><div class="section-kicker">INCLUIDO EN PLAN EMPRESA</div><h3 id="lt-business-brief" style="font-size:22px;letter-spacing:-.04em;margin:10px 0;color:#102344">LinkTap Business: monitorea la actividad de tus perfiles</h3><p style="font-size:14px;line-height:1.65;color:#53667f;margin:0 0 15px">Consulta estadísticas de visitas e interacciones registradas, revisa los perfiles vinculados a tu equipo y solicita nuevos servicios desde un panel privado.</p><div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px"><span style="font-size:11px;background:#fff;border:1px solid #dbe8f7;padding:7px 10px;border-radius:99px">Analítica</span><span style="font-size:11px;background:#fff;border:1px solid #dbe8f7;padding:7px 10px;border-radius:99px">Monitoreo</span><span style="font-size:11px;background:#fff;border:1px solid #dbe8f7;padding:7px 10px;border-radius:99px">Acceso privado</span></div><a href="/conoce-business/" style="display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:12px 17px;border-radius:11px;background:#1677ff;color:#fff;text-decoration:none;font-size:13px;font-weight:800">Conocer Business y sus estadísticas ↗</a><p style="font-size:12px;color:#718199;margin:12px 0 0">Business independiente para empresas con perfiles LinkTap: $54.990 por 12 meses. Renovación Business anual posterior: $69.990.</p></div>
+<details class="business-details"><summary>¿Qué agrega LinkTap Business?</summary><div id="business" style="margin-top:22px;padding:20px;border:1px solid #b8d4ff;border-radius:19px;background:linear-gradient(130deg,#eff6ff,#fff)" aria-labelledby="lt-business-brief"><div class="section-kicker">INCLUIDO EN EMPRESA + BUSINESS</div><h3 id="lt-business-brief" style="font-size:22px;letter-spacing:-.04em;margin:10px 0;color:#102344">LinkTap Business: monitorea la actividad de tus perfiles</h3><p style="font-size:14px;line-height:1.65;color:#53667f;margin:0 0 15px">Consulta estadísticas de visitas e interacciones registradas, revisa los perfiles vinculados a tu equipo y solicita nuevos servicios desde un panel privado.</p><div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px"><span style="font-size:11px;background:#fff;border:1px solid #dbe8f7;padding:7px 10px;border-radius:99px">Analítica</span><span style="font-size:11px;background:#fff;border:1px solid #dbe8f7;padding:7px 10px;border-radius:99px">Monitoreo</span><span style="font-size:11px;background:#fff;border:1px solid #dbe8f7;padding:7px 10px;border-radius:99px">Acceso privado</span></div><a href="/conoce-business/" style="display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:12px 17px;border-radius:11px;background:#1677ff;color:#fff;text-decoration:none;font-size:13px;font-weight:800">Conocer Business y sus estadísticas ↗</a><p style="font-size:12px;color:#718199;margin:12px 0 0">Business independiente para empresas con perfiles LinkTap: $54.990 por 12 meses. Renovación Business anual posterior: $69.990.</p></div></details>
     </section>
 
     <section class="section">
-      <h2>02. ¿Para quién es?</h2>
+      <h2>2. Tu solicitud y contacto</h2>
       <p class="hint">
-        Si es una empresa, ingresas los datos corporativos una sola vez.
+        Elige quién usará el perfil. Los datos de contacto que pedimos después son para responder tu solicitud.
       </p>
-      <div class="lt-quantity-start">
-        <h3>¿Cuántos perfiles necesitas?</h3>
-        <div class="lt-quantity-options">
-          <label><input type="radio" name="profile-quantity-choice" value="one" checked> Solo uno</label>
-          <label><input type="radio" name="profile-quantity-choice" value="multiple"> Varios perfiles</label>
-        </div>
-        <div id="lt-extra-profile-fields" hidden>
-          <p class="hint">Indica cuántos perfiles adicionales quieres solicitar. Te contactaremos para cotizarlos.</p>
-          <div class="field"><label for="extra-profiles">Cantidad de perfiles adicionales</label><input id="extra-profiles" type="number" min="0" max="100" value="0" inputmode="numeric"></div>
-          <div class="field" id="lt-company-extra-field" hidden><label for="extra-members">Personas adicionales en un perfil corporativo (opcional)</label><input id="extra-members" type="number" min="0" max="100" value="0" inputmode="numeric"></div>
-        </div>
-      </div>
       <div class="choices two" id="types">
-        <button type="button" class="choice active" data-value="individual">
+        <button type="button" class="choice active" data-value="individual" aria-pressed="true">
           <strong>Para mí</strong>
           <small>Un perfil personal o profesional.</small>
         </button>
-        <button type="button" class="choice" data-value="empresa">
+        <button type="button" class="choice" data-value="empresa" aria-pressed="false">
           <strong>Para una empresa</strong>
           <small>Datos corporativos y equipo de trabajo.</small>
         </button>
       </div>
-    </section>
-
-    <section class="section">
-      <h2>03. Datos de contacto</h2>
+      <h3>¿Cómo te contactamos?</h3>
       <p class="hint">
         Estos datos son para confirmar tu solicitud y responderte.
       </p>
       <div class="fields">
         <div class="field">
           <label for="contact">Tu nombre *</label>
-          <input id="contact" autocomplete="name" required
+          <input id="contact" name="contact" autocomplete="name" required
             maxlength="150" placeholder="Nombre de quien solicita">
         </div>
         <div class="field">
           <label for="email">Correo electrónico *</label>
-          <input id="email" type="email" autocomplete="email"
+          <input id="email" name="email" type="email" autocomplete="email"
             required maxlength="254" placeholder="correo@ejemplo.cl">
         </div>
         <div class="field full">
@@ -786,68 +783,80 @@ main{padding-top:20px}
             WhatsApp de contacto
             <span class="optional">(opcional)</span>
           </label>
-          <input id="phone" type="tel" maxlength="40"
+          <input id="phone" name="phone" type="tel" maxlength="40"
             placeholder="+56 9 ...">
         </div>
       </div>
     </section>
 
     <section class="section hidden" id="company-section">
-      <h2>04. Tu empresa</h2>
+      <h2>Nombre y datos de tu empresa</h2>
       <p class="hint">
         Información corporativa que se mostrará en el perfil de tu empresa.
       </p>
       <div class="fields">
         <div class="field">
           <label for="company">Nombre de la empresa *</label>
-          <input id="company" maxlength="200"
+          <input id="company" name="company" maxlength="200"
             placeholder="Nombre comercial">
         </div>
         <div class="field">
           <label for="company-web">Sitio web</label>
-          <input id="company-web" placeholder="https://...">
+          <input id="company-web" name="company-web" placeholder="https://...">
         </div>
         <div class="field">
           <label for="company-social">Instagram corporativo</label>
-          <input id="company-social" placeholder="@empresa">
+          <input id="company-social" name="company-social" placeholder="@empresa">
         </div>
         <div class="field">
           <label for="company-address">Dirección</label>
-          <input id="company-address" placeholder="Ciudad o dirección">
+          <input id="company-address" name="company-address" placeholder="Ciudad o dirección">
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <h2 id="people-title">04. Tu información</h2>
+    <details class="section optional-content" id="optional-content"><summary>Agregar contenido a tu perfil (opcional)</summary>
+      <h2 id="people-title">Información que aparecerá en tu perfil</h2>
       <p class="hint">
-        Agrega los datos que quieres mostrar. El plan Empresa incluye hasta 5 integrantes en un mismo perfil corporativo. Si necesitas más integrantes o perfiles independientes, indícalo en la sección de solicitudes especiales. Los campos de contenido son opcionales.
+        Agrega los datos que quieres mostrar. El plan Empresa incluye hasta 5 integrantes en un mismo perfil corporativo. Puedes indicar aquí si necesitas perfiles adicionales. Los campos de contenido son opcionales.
       </p>
-      <div id="people"></div>
+            <div class="lt-quantity-start">
+        <h3>¿Cuántos perfiles necesitas?</h3>
+        <div class="lt-quantity-options">
+          <label><input type="radio" name="profile-quantity-choice" value="one" checked> Solo uno</label>
+          <label><input type="radio" name="profile-quantity-choice" value="multiple"> Varios perfiles</label>
+        </div>
+        <div id="lt-extra-profile-fields" hidden>
+          <p class="hint">Indica cuántos perfiles adicionales quieres solicitar. Te contactaremos para cotizarlos.</p>
+          <div class="field"><label for="extra-profiles">Cantidad de perfiles adicionales</label><input id="extra-profiles" name="extra-profiles" type="number" min="0" max="100" value="0" inputmode="numeric"></div>
+          <div class="field" id="lt-company-extra-field" hidden><label for="extra-members">Personas adicionales en un perfil corporativo (opcional)</label><input id="extra-members" name="extra-members" type="number" min="0" max="100" value="0" inputmode="numeric"></div>
+        </div>
+      </div>
+<div id="people"></div>
       <button type="button" id="add" class="add hidden">
         + Agregar integrante
       </button>
-    </section>
+    </details>
 
 
 
     <div hidden aria-hidden="true" id="nfc-optional-internal">
-      <div id="nfc-choices"><button type="button" class="choice active" data-value="no">No</button><button type="button" class="choice" data-value="si">Sí</button></div>
-      <div id="nfc-options" class="hidden"><input id="nfc-qty" type="number" value="1"><select id="nfc-for"><option value="Para mí">Para mí</option><option value="Para mi equipo">Para mi equipo</option><option value="Para distintas personas">Para distintas personas</option></select></div>
+      <div id="nfc-choices"><button type="button" class="choice active" data-value="no" aria-pressed="true">No</button><button type="button" class="choice" data-value="si" aria-pressed="false">Sí</button></div>
+      <div id="nfc-options" class="hidden"><input id="nfc-qty" name="nfc-qty" type="number" value="1"><select id="nfc-for" name="nfc-for"><option value="Para mí">Para mí</option><option value="Para mi equipo">Para mi equipo</option><option value="Para distintas personas">Para distintas personas</option></select></div>
     </div>
 
     <section class="section">
-      <h2 id="last-title">05. Últimos detalles</h2>
-      <p class="hint">¿Quieres agregar alguna instrucción especial?</p>
+      <h2 id="last-title">3. Revisa y envía</h2>
+      <p class="hint">Puedes dejarnos una indicación y revisar el resumen antes de enviar.</p>
       <div class="field">
         <label for="notes">
           Comentarios <span class="optional">(opcional)</span>
         </label>
-        <textarea id="notes" maxlength="3000"
+        <textarea id="notes" name="notes" maxlength="3000"
           placeholder="Cuéntanos aquí..."></textarea>
       </div>
       <div class="checkline">
-        <input type="checkbox" id="agree" required>
+        <input type="checkbox" id="agree" name="agree" required>
         <label for="agree">
           Confirmo que tengo autorización para compartir estos datos
           con LinkTap para preparar los perfiles digitales. *
@@ -894,7 +903,7 @@ main{padding-top:20px}
   <div class="preview-top"><div><span class="guide-kicker">EN TIEMPO REAL</span><strong>Tu perfil digital</strong></div><span class="preview-tag">VISTA PREVIA</span></div>
   <p class="preview-help">Escribe tus datos para ver cómo podría presentarse tu perfil a tus clientes.</p>
   <label for="preview-person" class="preview-person-label">Seleccionar perfil</label>
-  <select id="preview-person" class="preview-select"></select>
+  <select id="preview-person" name="preview-person" class="preview-select"></select>
   <div class="mock-phone">
     <div class="mock-browser"><span>● ● ●</span><span>linktap.cl / mi-perfil</span><span>↗</span></div>
     <div class="mock-cover"><span>LINKTAP</span><span class="mock-cover-shape"></span></div>
@@ -971,8 +980,8 @@ main{padding-top:20px}
         </label>
         ${
           kind === 'textarea'
-          ? `<textarea id="${id}" placeholder="${safe(placeholder)}"></textarea>`
-          : `<input id="${id}" type="${kind}" placeholder="${safe(placeholder)}">`
+          ? `<textarea id="${id}" name="${id}" placeholder="${safe(placeholder)}"></textarea>`
+          : `<input id="${id}" name="${id}" type="${kind}" placeholder="${safe(placeholder)}">`
         }
       </div>
     `;
@@ -985,6 +994,7 @@ main{padding-top:20px}
 
       $(id).querySelectorAll('.choice').forEach(item => {
         item.classList.toggle('active', item === button);
+        item.setAttribute('aria-pressed', String(item === button));
       });
 
       callback(button.dataset.value);
@@ -1018,15 +1028,16 @@ main{padding-top:20px}
     const company = value === 'empresa';
 
     $('company-section').classList.toggle('hidden', !company);
+    $('company').required = company;
     $('add').classList.toggle('hidden', !company || plan !== 'empresa');
 
     $('people-title').textContent = company
-      ? '05. Integrantes de tu equipo'
-      : '04. Tu información';
+      ? 'Integrantes de tu equipo (opcional)'
+      : 'Información que aparecerá en tu perfil';
 
     $('last-title').textContent = company
-      ? '06. Últimos detalles'
-      : '05. Últimos detalles';
+      ? '3. Revisa y envía'
+      : '3. Revisa y envía';
 
     if (!company) {
       while ($('people').children.length > 1) {
@@ -1330,6 +1341,9 @@ main{padding-top:20px}
       }
     });
 
+    if (Number(val('extra-profiles')) > 0 || Number(val('extra-members')) > 0) {
+      document.querySelector('[name="profile-quantity-choice"][value="multiple"]').checked = true;
+    }
     refreshPeople();
   }
 
