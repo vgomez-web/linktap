@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef5ff">
+  <meta name="description" content="Conoce el sorteo de LinkTap en FOCO. Una persona se lleva un perfil digital personalizado y una tarjeta NFC.">
+  <title>Sorteo FOCO × LinkTap</title>
+  <link rel="icon" href="/assets/favicon-32.png">
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, system-ui, sans-serif;
+      color: #101c32;
+      background: #eef5ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 85% 8%, #c4dcff, transparent 45%), #eef5ff;
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid #1459c2; outline-offset: 4px; }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(1080px, calc(100% - 36px)); margin-inline: auto; }
+    .header, footer { padding-block: 22px; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 850; text-decoration: none; }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: clamp(24px, 5vw, 66px);
+      padding: clamp(24px, 5vw, 64px);
+      border: 1px solid #fff;
+      border-radius: 32px;
+      background: #ffffffa8;
+      box-shadow: 0 24px 70px #10478e18;
+    }
+    .label { color: #1552ac; font-weight: 800; }
+    h1, h2 { line-height: 1.04; letter-spacing: -.045em; margin: 0; }
+    h1 { font-size: clamp(2.3rem, 6vw, 4.5rem); }
+    h2 { font-size: clamp(1.65rem, 4vw, 2.4rem); }
+    p { line-height: 1.6; color: #3d4d66; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin-top: 24px; }
+    .button {
+      display: inline-block;
+      padding: 13px 18px;
+      border-radius: 999px;
+      background: #1557bd;
+      color: #fff;
+      font-weight: 750;
+      text-decoration: none;
+    }
+    .prize {
+      margin: 0;
+      padding: clamp(16px, 4vw, 36px);
+      border-radius: 24px;
+      background: linear-gradient(145deg, #d6e8ff, #98bff8);
+      text-align: center;
+    }
+    .prize img { width: min(100%, 330px); margin-inline: auto; border-radius: 14px; }
+    .prize figcaption { margin-top: 18px; font-weight: 800; }
+    .details { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-block: 20px; }
+    .panel { padding: clamp(20px, 4vw, 36px); border-radius: 24px; background: #fff; }
+    .panel p:last-child { margin-bottom: 0; }
+    @media (max-width: 700px) {
+      .hero, .details { grid-template-columns: 1fr; }
+      .prize img { width: min(100%, 250px); }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap header">
+    <a class="brand" href="https://linktap.cl/">
+      <img src="/assets/favicon-32.png" width="26" height="26" alt="">
+      LinkTap
+    </a>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="titulo">
+      <div>
+        <p class="label">Sorteo FOCO × LinkTap</p>
+        <h1>Gana tu perfil digital y una tarjeta NFC</h1>
+        <p>Comparte tu contacto, tu WhatsApp y lo que haces desde un solo enlace. Con la tarjeta LinkTap puedes abrir ese perfil al acercarla a un celular compatible.</p>
+        <div class="actions">
+          <a class="button" href="https://linktap.cl/vicente/">Ver un perfil real</a>
+          <a href="#sorteo">Cómo funciona el sorteo</a>
+        </div>
+      </div>
+      <figure class="prize">
+        <img src="/assets/linktap-front.png" alt="Tarjeta NFC de LinkTap">
+        <figcaption>Un premio completo para una sola persona</figcaption>
+      </figure>
+    </section>
+    <div class="details" id="sorteo">
+      <section class="panel">
+        <h2>Participa con tu entrada a FOCO</h2>
+        <p>Sortearemos un pack LinkTap entre quienes tengan su entrada confirmada. La persona ganadora se lleva el perfil digital personalizado y la tarjeta NFC.</p>
+      </section>
+      <section class="panel">
+        <h2>Atento al anuncio del sorteo</h2>
+        <p>Revisa las novedades de FOCO para saber cuándo se anunciará a la persona ganadora.</p>
+        <a href="https://ponteenfoco.cl/">Ir al sitio de FOCO</a>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap">
+    <a href="https://linktap.cl/perfil-digital/">Conoce los perfiles digitales de LinkTap</a>
+  </footer>
+</body>
+</html>
