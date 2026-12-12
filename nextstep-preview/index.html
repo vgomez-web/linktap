@@ -134,4 +134,19 @@ cards.forEach((c,i)=>{
 modal.querySelector('a').onclick=()=>modal.close();
 modal.onclick=e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}};
 window.addEventListener('hashchange',syncHash);syncHash();
+
+if(new URLSearchParams(location.search).get('prueba')==='1'){
+const form=document.querySelector('#contacto form'),message=form.querySelector('textarea');
+document.querySelector('#contacto h2').textContent='Prueba privada del CRM';
+document.querySelector('#contacto p').textContent='Usa solo datos ficticios. Se abrirá el CRM de Next Step para revisar y guardar la prueba con tu sesión. El borrador viaja en el enlace. No lo compartas.';
+document.querySelectorAll('#contacto a').forEach(a=>a.remove());
+form.insertAdjacentHTML('afterbegin','<label>Nombre de prueba<input type="text" maxlength="80" id="testName" required value="Camila · Ejemplo"></label><label>Contacto ficticio<input type="text" maxlength="100" id="testContact" value="camila@example.com"></label>');
+get('town').value='Puerto Montt';message.required=true;message.value='Quisiera saber qué antecedentes necesito para mi panadería.';
+form.querySelector('button').textContent='Revisar prueba en el CRM';
+form.onsubmit=e=>{
+ e.preventDefault();
+ const item={name:get('testName').value,phone:get('testContact').value,sector:sector.value,service:service.value,town:get('town').value,message:[message.value,summary.textContent].filter(Boolean).join('\\n')};
+ location.assign('https://nextstep-crm.cloudlessjelly32.chatgpt.site/#prueba='+encodeURIComponent(JSON.stringify(item)))
+};
+}
 </script></body></html>
