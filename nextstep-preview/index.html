@@ -136,17 +136,6 @@ modal.onclick=e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(
 window.addEventListener('hashchange',syncHash);syncHash();
 
 if(new URLSearchParams(location.search).get('prueba')==='1'){
-const form=document.querySelector('#contacto form'),message=form.querySelector('textarea');
-document.querySelector('#contacto h2').textContent='Cuéntanos qué necesitas.';
-document.querySelector('#contacto p').textContent='Demostración privada · Usa datos ficticios. Podrás revisar la consulta antes de guardarla en la bandeja.';
-document.querySelectorAll('#contacto a').forEach(a=>a.remove());
-form.insertAdjacentHTML('afterbegin','<label>Nombre<input type="text" maxlength="80" id="testName" required value="Camila · Ejemplo"></label><label>Teléfono o correo<input type="text" maxlength="100" id="testContact" value="camila@example.com"></label>');
-get('town').value='Puerto Montt';message.required=true;message.value='Quisiera saber qué antecedentes necesito para mi panadería.';
-form.querySelector('button').textContent='Revisar en la bandeja';
-form.onsubmit=e=>{
- e.preventDefault();
- const item={name:get('testName').value,phone:get('testContact').value,sector:sector.value,service:service.value,town:get('town').value,message:[message.value,summary.textContent].filter(Boolean).join('\n')};
- location.assign('https://nextstep-crm.cloudlessjelly32.chatgpt.site/#prueba='+encodeURIComponent(JSON.stringify(item)))
-};
+ location.replace('https://nextstep-crm.cloudlessjelly32.chatgpt.site/consulta.html#contacto')
 }
 </script></body></html>
