@@ -135,7 +135,5 @@ modal.querySelector('a').onclick=()=>modal.close();
 modal.onclick=e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}};
 window.addEventListener('hashchange',syncHash);syncHash();
 
-if(new URLSearchParams(location.search).get('prueba')==='1'){
- location.replace('https://nextstep-crm.cloudlessjelly32.chatgpt.site/consulta.html#contacto')
-}
+
 </script></body></html>
