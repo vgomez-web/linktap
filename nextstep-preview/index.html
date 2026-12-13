@@ -262,13 +262,18 @@ function displayNS(step){
 }
 function playNS(value){get('captionNS').setAttribute('aria-live',value?'off':'polite');runNS=value;pauseNS.textContent=runNS?'Pausar giro':'Activar giro'}
 function filterNS(mode){
- shortcuts[2].textContent=mode===0?'Etiqueta':originalLabels[2];
- shortcuts[7].textContent=mode===0?'Comercialización':originalLabels[7];
+ shortcuts[2].textContent=mode===0?'Etiqueta':mode===1?'Etiquetado':originalLabels[2];
+ shortcuts[4].textContent=mode===1?'Prevención de riesgos':originalLabels[4];
+ shortcuts[7].textContent=mode!==2?'Comercialización':originalLabels[7];
  cards[7].querySelector('.pick span').textContent=mode===0?'Quiero empezar a vender':'Quiero ampliar mis ventas';
- const sets=[[8,0,2,6,7],[1,2,3,4,5,6,7],[0,1,2,3,4,5,6,7]];
+ const sets=[[8,0,2,6,7],[3,5,4,2,6,7],[0,1,2,3,4,5,6,7]];
  modes.forEach((b,i)=>b.setAttribute('aria-pressed',String(mode===i)));
  cards.forEach((card,i)=>{card.hidden=shortcuts[i].hidden=!sets[mode].includes(i)});
- get('explainNS').textContent=['Desde el diagnóstico de tu idea hasta tu primera venta, te ayudamos a gestionar los permisos, preparar la etiqueta, dar a conocer tu producto y elegir dónde venderlo.','Si ya vendes, puedes mejorar tus procesos, capacitar a tu equipo o llegar a nuevos compradores.','Elige una etapa para ver los servicios recomendados o explora las ocho áreas.'][mode];
+ for(const i of sets[mode]){
+  shortcuts[i].parentElement.append(shortcuts[i]);
+  cards[i].parentElement.append(cards[i]);
+ }
+ get('explainNS').textContent=['Desde el diagnóstico de tu idea hasta tu primera venta, te ayudamos a gestionar los permisos, preparar la etiqueta, dar a conocer tu producto y elegir dónde venderlo.','Si tu negocio ya está en marcha, te ayudamos a auditar tus procesos, capacitar a tu equipo y prevenir riesgos. También revisamos tus etiquetas y te apoyamos para promocionar tus productos y abrir nuevos canales de venta.','Elige una etapa para ver los servicios recomendados o explora las ocho áreas.'][mode];
  selectCard(-1)
 }
 modes.forEach((b,i)=>b.onclick=()=>{filterNS(i);history.replaceState(null,'','#servicios')});
