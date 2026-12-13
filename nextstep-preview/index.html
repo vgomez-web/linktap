@@ -262,7 +262,7 @@ function displayNS(step){
 }
 function playNS(value){get('captionNS').setAttribute('aria-live',value?'off':'polite');runNS=value;pauseNS.textContent=runNS?'Pausar giro':'Activar giro'}
 function filterNS(mode){
- shortcuts[2].textContent=mode===0?'Etiqueta':mode===1?'Etiquetado':originalLabels[2];
+ shortcuts[2].textContent=mode===2?originalLabels[2]:'Etiquetado';
  shortcuts[4].textContent=mode===1?'Prevención de riesgos':originalLabels[4];
  shortcuts[7].textContent=mode!==2?'Comercialización':originalLabels[7];
  cards[7].querySelector('.pick span').textContent=mode===0?'Quiero empezar a vender':'Quiero ampliar mis ventas';
