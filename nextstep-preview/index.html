@@ -161,7 +161,17 @@ header .hero{padding-block:36px;row-gap:20px}
 #equipo #eqBio h3{margin:16px 0}#eqBio a{display:inline-block;margin-top:18px;color:#76510a;font-weight:bold}
 @media(max-width:960px){.eqRail{--n:2}}
 @media(max-width:680px){.eqIntro{display:block}.eqIntro img{float:right;width:27%;margin:0}#equipo h2{font-size:24px}.eqIntro p{margin-top:15px!important}#equipo p{font-size:16px}.eqHead div{gap:3px}}
-@media(max-width:540px){.eqRail{--n:1}#equipo{padding:24px 0}.eqHead{margin-top:20px}}
+@media(max-width:680px){
+ #equipo{padding:22px 0}
+ #equipo .eqHead{margin:18px 0 8px}
+ #equipo .eqHead div{display:none}
+ #equipo .eqRail{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;overflow:visible;scroll-snap-type:none;padding-bottom:0}
+ #equipo .personNS{min-width:0;padding:12px 5px 2px;border-radius:16px;scroll-snap-align:none}
+ #equipo .personNS .portraitNS{width:clamp(80px,23vw,100px)!important;height:clamp(80px,23vw,100px)!important}
+ #equipo .personNS h4{margin:10px 0 0;font-size:clamp(15px,4.1vw,18px);text-wrap:balance}
+ #equipo .specialtyNS{font-size:clamp(13px,3.45vw,15px);line-height:1.3;text-wrap:balance;overflow-wrap:anywhere;margin-top:5px}
+ #equipo .personNS [data-bio]{font-size:14px;padding:6px 2px}
+}
 </style><style>
 body>nav{display:grid;grid-template-columns:max-content 1fr;grid-template-areas:"mark links";gap:5px 16px;padding:10px 0 15px}
 nav>a:first-child{grid-area:mark;justify-self:center}
@@ -479,6 +489,14 @@ function deliverNS(data){
 ;(()=>{
 const root=document.getElementById('equipo'),rail=root.querySelector('.eqRail'),dialog=root.querySelector('dialog'),[prev,toggle,next]=root.querySelectorAll('.eqHead button'),motion=matchMedia('(prefers-reduced-motion: reduce)');
 root.querySelector('img').src=document.querySelector('nav img').src;
+const slider=matchMedia('(min-width:681px) and (max-width:960px)');
+function syncTeamLayout(){
+ rail.tabIndex=slider.matches?0:-1;
+ if(slider.matches)rail.setAttribute('aria-roledescription','carrusel');
+ else rail.removeAttribute('aria-roledescription');
+}
+syncTeamLayout();
+slider.addEventListener('change',syncTeamLayout);
 let running=!motion.matches,visible=false,hover=false;
 function play(on){running=on;toggle.textContent=on?'Ⅱ':'▶';toggle.setAttribute('aria-label',on?'Pausar carrusel':'Reproducir carrusel')}
 function step(dir){
@@ -491,8 +509,8 @@ new IntersectionObserver(([entry])=>visible=entry.isIntersecting).observe(rail);
 root.onmouseenter=()=>hover=true;root.onmouseleave=()=>hover=false;
 rail.onfocusin=rail.onpointerdown=rail.onwheel=()=>play(false);
 prev.onclick=()=>{play(false);step(-1)};next.onclick=()=>{play(false);step(1)};toggle.onclick=()=>play(!running);
-rail.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();play(false);step(e.key==='ArrowLeft'?-1:1)}};
-setInterval(()=>{if(rail.scrollWidth>rail.clientWidth&&visible&&running&&!hover&&!document.hidden&&!dialog.open)step(1)},6500);
+rail.onkeydown=e=>{if(slider.matches&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();play(false);step(e.key==='ArrowLeft'?-1:1)}};
+setInterval(()=>{if(slider.matches&&rail.scrollWidth>rail.clientWidth&&visible&&running&&!hover&&!document.hidden&&!dialog.open)step(1)},6500);
 rail.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{
  play(false);
  const card=btn.closest('.personNS');
