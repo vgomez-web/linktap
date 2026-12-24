@@ -390,24 +390,33 @@ const dial=get('dial'),openArea=get('openArea');
 
 let stepNS=0,visibleNS=true,rotationTimer;
 const motionNS=matchMedia('(prefers-reduced-motion: reduce)');
-const introTimingNS=[650,800,1000,1300,1800,2600];
-let introIndexNS=0;
+let introPendingNS=true,introRunningNS=false,introTimerNS;
 function finishIntroNS(){
- introIndexNS=introTimingNS.length;
+ introPendingNS=false;introRunningNS=false;clearTimeout(introTimerNS);
  dial.style.setProperty('--orbit-duration','1.2s');
 }
-dial.addEventListener('pointerdown',finishIntroNS);
-dial.addEventListener('keydown',finishIntroNS);
-function scheduleNS(delay){
- if(delay===undefined)delay=introTimingNS[introIndexNS]??6500;
+dial.addEventListener('pointerdown',()=>{finishIntroNS();scheduleNS(10000)});
+dial.addEventListener('keydown',()=>{finishIntroNS();scheduleNS(10000)});
+function scheduleNS(delay=6500){
  clearTimeout(rotationTimer);
  if(!visibleNS||document.hidden||motionNS.matches)return;
+ if(introRunningNS)return;
+ if(introPendingNS){
+  introPendingNS=false;introRunningNS=true;
+  dial.style.setProperty('--orbit-duration','1.8s');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   if(!introRunningNS)return;
+   displayNS(stepNS+8);
+   introTimerNS=setTimeout(()=>{
+    finishIntroNS();
+    scheduleNS(2200);
+   },1850);
+  }));
+  return;
+ }
  rotationTimer=setTimeout(()=>{
   if(openArea.matches(':hover') && matchMedia('(hover:hover)').matches || dial.matches(':focus-within') && document.activeElement.matches(':focus-visible')){scheduleNS(1200);return}
   get('captionNS').setAttribute('aria-live','off');
-  const introDelay=introTimingNS[introIndexNS];
-  dial.style.setProperty('--orbit-duration',introDelay===undefined?'1.2s':Math.min(introDelay*.85,1500)+'ms');
-  introIndexNS++;
   displayNS(stepNS+1);scheduleNS()
  },delay)
 }
