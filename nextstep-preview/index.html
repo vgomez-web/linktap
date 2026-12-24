@@ -86,7 +86,7 @@ header .hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4
 #dial{position:relative;aspect-ratio:1;display:grid;place-items:center;--spin:0deg;isolation:isolate}
 #dial:before,#dial:after{content:'';position:absolute;inset:12%;border-radius:50%;border:1px solid #ecc477a3;box-shadow:0 0 45px #9ec8ff20,inset 0 0 45px #eac57415;z-index:-1}
 #dial:after{inset:22%;border:1px dashed #d5e3f559}
-#dial .orbit{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(calc(var(--turn) + var(--spin))) translateY(-38cqi) rotate(calc(-1 * (var(--turn) + var(--spin))));transition:transform 1.2s cubic-bezier(.4,0,.2,1),background .35s,color .35s;width:23cqi;height:17cqi;display:grid;justify-items:center;align-content:center;gap:5px;font-size:clamp(12px,2.8cqi,15px);letter-spacing:-.02em;background:linear-gradient(140deg,#48637fd9,#112d4cec);backdrop-filter:blur(16px);border:1px solid #ffffff59;box-shadow:inset 0 1px 1px #ffffff33,0 6px 20px #02132940;color:white;border-radius:4cqi;padding:0}
+#dial .orbit{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(calc(var(--turn) + var(--spin))) translateY(-38cqi) rotate(calc(-1 * (var(--turn) + var(--spin))));transition:transform var(--orbit-duration,1.2s) cubic-bezier(.4,0,.2,1),background .35s,color .35s;width:23cqi;height:17cqi;display:grid;justify-items:center;align-content:center;gap:5px;font-size:clamp(12px,2.8cqi,15px);letter-spacing:-.02em;background:linear-gradient(140deg,#48637fd9,#112d4cec);backdrop-filter:blur(16px);border:1px solid #ffffff59;box-shadow:inset 0 1px 1px #ffffff33,0 6px 20px #02132940;color:white;border-radius:4cqi;padding:0}
 #dial svg{width:5.3cqi;height:5.3cqi;margin:0}
 #dial .orbit[aria-pressed=true],#dial .orbit:hover{background:linear-gradient(130deg,#ffdfa0,#e9b85c);color:#061e3c;border-color:#ffdf94}
 .hub{width:46%;aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2cqi;text-align:center;background:linear-gradient(155deg,#fff,#e7f0f9);color:#092343;border-radius:50%;box-shadow:0 0 0 6px #ffffff1c,0 15px 42px #04122866}
@@ -390,12 +390,24 @@ const dial=get('dial'),openArea=get('openArea');
 
 let stepNS=0,visibleNS=true,rotationTimer;
 const motionNS=matchMedia('(prefers-reduced-motion: reduce)');
-function scheduleNS(delay=6500){
+const introTimingNS=[650,800,1000,1300,1800,2600];
+let introIndexNS=0;
+function finishIntroNS(){
+ introIndexNS=introTimingNS.length;
+ dial.style.setProperty('--orbit-duration','1.2s');
+}
+dial.addEventListener('pointerdown',finishIntroNS);
+dial.addEventListener('keydown',finishIntroNS);
+function scheduleNS(delay){
+ if(delay===undefined)delay=introTimingNS[introIndexNS]??6500;
  clearTimeout(rotationTimer);
  if(!visibleNS||document.hidden||motionNS.matches)return;
  rotationTimer=setTimeout(()=>{
   if(openArea.matches(':hover') && matchMedia('(hover:hover)').matches || dial.matches(':focus-within') && document.activeElement.matches(':focus-visible')){scheduleNS(1200);return}
   get('captionNS').setAttribute('aria-live','off');
+  const introDelay=introTimingNS[introIndexNS];
+  dial.style.setProperty('--orbit-duration',introDelay===undefined?'1.2s':Math.min(introDelay*.85,1500)+'ms');
+  introIndexNS++;
   displayNS(stepNS+1);scheduleNS()
  },delay)
 }
@@ -403,6 +415,7 @@ const programData=[["Resolución sanitaria","Te acompañamos a preparar tu local
 get('askProgram').onclick=()=>{scheduleNS();selectCard((stepNS%8+8)%8)};
 const programLinks=[...document.querySelectorAll('[data-part]')];
 function choosePart(i){
+ finishIntroNS();
  scheduleNS(10000);get('captionNS').setAttribute('aria-live','polite');
  const diff=(i-stepNS%8+8)%8;
  displayNS(stepNS+(diff>4?diff-8:diff));
