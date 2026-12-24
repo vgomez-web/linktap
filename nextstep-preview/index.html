@@ -403,14 +403,14 @@ function scheduleNS(delay=6500){
  if(introRunningNS)return;
  if(introPendingNS){
   introPendingNS=false;introRunningNS=true;
-  dial.style.setProperty('--orbit-duration','1.8s');
+  dial.style.setProperty('--orbit-duration','0.5s');
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
    if(!introRunningNS)return;
    displayNS(stepNS+8);
    introTimerNS=setTimeout(()=>{
     finishIntroNS();
-    scheduleNS(2200);
-   },1850);
+    scheduleNS(700);
+   },550);
   }));
   return;
  }
