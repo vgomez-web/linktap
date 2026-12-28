@@ -16,7 +16,30 @@ const card=document.createElement('section');card.id='rincon-distance-card';card
 card.innerHTML='<h4 id="rincon-distance-title">Distancias desde nuestras cabañas</h4><dl><div><dt>Ensenada (plaza cívica)</dt><dd>4,1 km</dd></div><div><dt>Saltos del Petrohué</dt><dd>14,8 km</dd></div><div><dt>Volcán Osorno (centro de esquí)</dt><dd>19,3 km</dd></div></dl><small>Distancias aproximadas por carretera.</small>';
 const anchor=locationCopy.querySelector('.location-places');if(anchor)anchor.after(card);else locationCopy.append(card);
 }
-const rows=[...(window.RINCON_I18N||[]),...distanceRows], dictionaries={en:new Map(),pt:new Map()}, reverse=new Map();
+const mapRows=[
+['Lago Llanquihue','Llanquihue Lake','Lago Llanquihue'],
+['Volcán Osorno','Osorno Volcano','Vulcão Osorno'],
+['Ensenada','Ensenada','Ensenada'],
+['Hacia Petrohué →','Toward Petrohué →','Em direção a Petrohué →'],
+['Mapa ilustrativo de Cabañas Rincón Austral','Illustrated map of Rincón Austral Cabins','Mapa ilustrado dos chalés Rincón Austral'],
+['Mapa ilustrativo, no está a escala.','Illustrated map, not to scale.','Mapa ilustrativo, fora de escala.'],
+['Consulta Google Maps para conocer la ubicación exacta.','See Google Maps for the exact location.','Consulte o Google Maps para ver a localização exata.']
+];
+const mapHost=document.querySelector('#ubicacion .location-map');
+if(mapHost&&!document.getElementById('rincon-illustrated-map')){
+const mapStyle=document.createElement('style');
+mapStyle.textContent='#ubicacion .location-map:has(#rincon-illustrated-map:not([hidden])){align-self:center;background:#102c24}#rincon-illustrated-map{position:relative;width:100%;aspect-ratio:1672/941;overflow:hidden;margin:0;isolation:isolate;container-type:inline-size}#rincon-illustrated-map img{display:block;width:100%;height:100%;object-fit:contain}#rincon-illustrated-map .map-label{position:absolute;z-index:1;transform:translate(-50%,-50%);font:700 clamp(8px,2.3cqw,17px)/1.15 system-ui,sans-serif;text-align:center;color:#fff;white-space:nowrap;text-shadow:0 1px 3px #000,0 0 5px #000;padding:3px 6px;border-radius:5px;background:#102c2466}#rincon-illustrated-map .lake{left:24%;top:24%;background:#102c2433}#rincon-illustrated-map .volcano{left:88%;top:19%}#rincon-illustrated-map .ensenada{left:59%;top:43%}#rincon-illustrated-map .petrohue{right:1%;top:31%;transform:translateY(-50%);font-size:clamp(8px,1.95cqw,15px)}@media(max-width:540px){#ubicacion .location-map .map-caption{font-size:10px;padding:8px 12px}#rincon-illustrated-map .map-label{padding:2px 3px}}';
+document.head.append(mapStyle);
+const figure=document.createElement('figure');figure.id='rincon-illustrated-map';figure.hidden=true;
+figure.innerHTML='<img width="1672" height="941" decoding="async" alt="Mapa ilustrativo de Cabañas Rincón Austral"><span class="map-label lake">Lago Llanquihue</span><span class="map-label volcano">Volcán Osorno</span><span class="map-label ensenada">Ensenada</span><span class="map-label petrohue">Hacia Petrohué →</span>';
+const oldFrame=mapHost.querySelector('iframe'),caption=mapHost.querySelector('.map-caption'),note=locationCopy?.querySelector('small:not(#rincon-distance-card small)');
+mapHost.prepend(figure);
+const image=figure.querySelector('img');
+image.addEventListener('load',()=>{figure.hidden=false;if(oldFrame)oldFrame.hidden=true;if(caption)caption.textContent='Mapa ilustrativo, no está a escala.';if(note)note.textContent='Consulta Google Maps para conocer la ubicación exacta.'},{once:true});
+image.addEventListener('error',()=>{figure.remove()},{once:true});
+image.src='assets/mapa-rincon-austral.webp';
+}
+const rows=[...(window.RINCON_I18N||[]),...distanceRows,...mapRows], dictionaries={en:new Map(),pt:new Map()}, reverse=new Map();
 for(const [es,en,pt] of rows){dictionaries.en.set(es,en);dictionaries.pt.set(es,pt);if(en!==es&&!reverse.has(en))reverse.set(en,es);if(pt!==es&&!reverse.has(pt))reverse.set(pt,es)}
 const saved=new WeakMap(), attrsSaved=new WeakMap();let lang='es';try{const v=localStorage.getItem('rincon-language');if(['es','en','pt'].includes(v))lang=v}catch{}
 function translate(v){if(lang==='es')return v;const d=dictionaries[lang];if(d.has(v))return d.get(v);if(!v)return v;
