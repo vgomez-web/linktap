@@ -1,5 +1,22 @@
 (()=> {
-const rows=window.RINCON_I18N||[], dictionaries={en:new Map(),pt:new Map()}, reverse=new Map();
+const distanceRows=[
+['Distancias desde nuestras cabañas','Distances from our cabins','Distâncias a partir dos nossos chalés'],
+['Ensenada (plaza cívica)','Ensenada (civic square)','Ensenada (praça cívica)'],
+['Saltos del Petrohué','Petrohué Waterfalls','Saltos do Petrohué'],
+['Volcán Osorno (centro de esquí)','Osorno Volcano (ski center)','Vulcão Osorno (centro de esqui)'],
+['4,1 km','4.1 km','4,1 km'],['14,8 km','14.8 km','14,8 km'],['19,3 km','19.3 km','19,3 km'],
+['Distancias aproximadas por carretera.','Approximate driving distances.','Distâncias aproximadas por estrada.']
+];
+const locationCopy=document.querySelector('#ubicacion .location-copy');
+if(locationCopy&&!document.getElementById('rincon-distance-card')){
+const style=document.createElement('style');
+style.textContent='#rincon-distance-card{width:100%;padding:16px 17px;background:#123b55;color:#fff;border-radius:12px;box-sizing:border-box;display:grid;gap:10px;box-shadow:0 6px 18px #123b5526}#rincon-distance-card h4{font:700 14px/1.4 system-ui;margin:0;color:inherit}#rincon-distance-card dl{display:grid;gap:8px;margin:0}#rincon-distance-card dl>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border-bottom:1px solid #ffffff28;padding:0 0 8px}#rincon-distance-card dt,#rincon-distance-card dd{margin:0;font:500 13px/1.45 system-ui}#rincon-distance-card dd{font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}#rincon-distance-card small{color:#d8e6ef;font-size:11px}';
+document.head.append(style);
+const card=document.createElement('section');card.id='rincon-distance-card';card.setAttribute('aria-labelledby','rincon-distance-title');
+card.innerHTML='<h4 id="rincon-distance-title">Distancias desde nuestras cabañas</h4><dl><div><dt>Ensenada (plaza cívica)</dt><dd>4,1 km</dd></div><div><dt>Saltos del Petrohué</dt><dd>14,8 km</dd></div><div><dt>Volcán Osorno (centro de esquí)</dt><dd>19,3 km</dd></div></dl><small>Distancias aproximadas por carretera.</small>';
+const anchor=locationCopy.querySelector('.location-places');if(anchor)anchor.after(card);else locationCopy.append(card);
+}
+const rows=[...(window.RINCON_I18N||[]),...distanceRows], dictionaries={en:new Map(),pt:new Map()}, reverse=new Map();
 for(const [es,en,pt] of rows){dictionaries.en.set(es,en);dictionaries.pt.set(es,pt);if(en!==es&&!reverse.has(en))reverse.set(en,es);if(pt!==es&&!reverse.has(pt))reverse.set(pt,es)}
 const saved=new WeakMap(), attrsSaved=new WeakMap();let lang='es';try{const v=localStorage.getItem('rincon-language');if(['es','en','pt'].includes(v))lang=v}catch{}
 function translate(v){if(lang==='es')return v;const d=dictionaries[lang];if(d.has(v))return d.get(v);if(!v)return v;
