@@ -20,9 +20,9 @@ const mapRows=[
 ['Lago Llanquihue','Llanquihue Lake','Lago Llanquihue'],
 ['Volcán Osorno','Osorno Volcano','Vulcão Osorno'],
 ['Ensenada','Ensenada','Ensenada'],
-['Hacia Petrohué →','Toward Petrohué →','Em direção a Petrohué →'],
+['Hacia Petrohué →','Toward Petrohué →','Sentido Petrohué →'],
 ['Mapa ilustrativo de Cabañas Rincón Austral','Illustrated map of Rincón Austral Cabins','Mapa ilustrado dos chalés Rincón Austral'],
-['Mapa ilustrativo, no está a escala.','Illustrated map, not to scale.','Mapa ilustrativo, fora de escala.'],
+['Mapa ilustrativo, no está a escala.','Illustrated map, not to scale.','Mapa ilustrativo, sem escala.'],
 ['Consulta Google Maps para conocer la ubicación exacta.','See Google Maps for the exact location.','Consulte o Google Maps para ver a localização exata.']
 ];
 const mapHost=document.querySelector('#ubicacion .location-map');
@@ -59,5 +59,5 @@ function scan(root){if(root.nodeType===3){process(root);return}if(root.nodeType!
 const selectors=[...document.querySelectorAll('[data-language-selector] select')];document.querySelectorAll('#cabin option').forEach(o=>{if(!o.hasAttribute('value'))o.value=o.textContent});
 const observer=new MutationObserver(records=>{for(const r of records){if(r.type==='characterData')process(r.target);else if(r.type==='attributes')attributes(r.target);else r.addedNodes.forEach(scan)}});
 function apply(next){lang=next;try{localStorage.setItem('rincon-language',lang)}catch{}document.documentElement.lang=lang==='pt'?'pt-BR':lang==='es'?'es-CL':'en';selectors.forEach(s=>s.value=lang);scan(document.body);document.title=translate('Rincón Austral · Cabañas en Ensenada');}
-selectors.forEach(el=>el.addEventListener('change',()=>apply(el.value)));apply(lang);observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['alt','title','aria-label','placeholder']});
+selectors.forEach(el=>{const pt=el.querySelector('option[value="pt"]');if(pt)pt.textContent='PT-BR';el.addEventListener('change',()=>apply(el.value));});apply(lang);observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['alt','title','aria-label','placeholder']});
 })();
